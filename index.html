@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>QULVO | Tout ce que vous aimez</title>
+  <style>
+    :root {
+      --bg: #090909;
+      --panel: #151515;
+      --gold: #d6b45c;
+      --gold-light: #f0d58a;
+      --muted: #bdb7a9;
+      --line: #493a20;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    .site-header {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 18px; padding: 18px 7%;
+      background: rgba(5,5,5,.96);
+      border-bottom: 1px solid var(--line);
+    }
+    .logo { color: var(--gold); font-size: 29px; font-weight: 800; letter-spacing: 5px; }
+    nav { display: flex; gap: 24px; }
+    nav a { text-decoration: none; font-size: 14px; color: #eee; }
+    nav a:hover { color: var(--gold); }
+    .hero {
+      min-height: 360px; display: grid; place-items: center; text-align: center;
+      padding: 70px 20px;
+      background: radial-gradient(ellipse at center, #493719 0%, #17120a 38%, #090909 75%);
+    }
+    .hero h1 { color: var(--gold); font-size: clamp(42px, 8vw, 70px); letter-spacing: 8px; }
+    .hero p { color: #e5dfd2; font-size: 18px; margin: 12px 0 26px; }
+    .gold-button {
+      display: inline-block; border: 0; border-radius: 5px;
+      padding: 13px 22px; background: linear-gradient(135deg, var(--gold-light), #a77b27);
+      color: #111; font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer;
+    }
+    .gold-button:hover { filter: brightness(1.08); }
+    .section { padding: 58px 7%; }
+    .section-title { text-align: center; color: var(--gold); font-size: 30px; margin-bottom: 34px; }
+    .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 340px)); justify-content: center; gap: 26px; }
+    .product-card { overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; }
+    .product-image-wrap { background: #fff; }
+    .product-card img { display: block; width: 100%; height: 290px; object-fit: contain; }
+    .product-info { padding: 21px; }
+    .product-info h3 { font-size: 19px; margin-bottom: 8px; }
+    .product-description { color: var(--muted); font-size: 14px; min-height: 42px; margin-bottom: 12px; }
+    .price { color: var(--gold); font-size: 25px; font-weight: 800; margin-bottom: 17px; }
+    .product-info .gold-button { width: 100%; }
+    .order-section { display: none; padding: 48px 18px; background: #101010; }
+    .order-box { max-width: 540px; margin: auto; padding: 27px; background: #191919; border: 1px solid var(--gold); border-radius: 9px; }
+    .order-box h2 { text-align: center; color: var(--gold); margin-bottom: 8px; }
+    .selected-product { text-align: center; color: var(--muted); margin-bottom: 22px; }
+    .order-box input, .order-box textarea {
+      width: 100%; padding: 14px; margin-bottom: 13px; border-radius: 5px;
+      border: 1px solid #4b4b4b; background: #090909; color: white; font: inherit;
+    }
+    .order-box input:focus, .order-box textarea:focus { outline: 1px solid var(--gold); border-color: var(--gold); }
+    .order-box button { width: 100%; }
+    .small-note { color: #bdb7a9; font-size: 13px; text-align: center; margin-top: 13px; }
+    .about { text-align: center; color: var(--muted); max-width: 650px; margin: auto; }
+    footer { padding: 28px 15px; text-align: center; border-top: 1px solid var(--line); color: var(--muted); background: #050505; }
+    footer strong { color: var(--gold); }
+    @media (max-width: 600px) {
+      .site-header { flex-direction: column; padding: 16px; }
+      nav { gap: 18px; }
+      .section { padding: 42px 5%; }
+      .product-card img { height: 260px; }
+      .order-box { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#home" style="text-decoration:none">QULVO</a>
+    <nav aria-label="Navigation principale">
+      <a href="#home">Accueil</a>
+      <a href="#products">Produits</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <h1>QULVO</h1>
+        <p>Tout ce que vous aimez.</p>
+        <a class="gold-button" href="#products">Découvrir nos produits</a>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <h2 class="section-title">Nos produits</h2>
+      <div class="products">
+        <!-- Pour ajouter un produit plus tard, dupliquez une carte et changez son image, son nom et son prix. -->
+        <article class="product-card">
+          <div class="product-image-wrap">
+            <img src="images/produit1.jpg" alt="Kit de bandes de résistance">
+          </div>
+          <div class="product-info">
+            <h3>Kit de bandes de résistance</h3>
+            <p class="product-description">Kit de bandes élastiques multicolores avec poignées et accessoires.</p>
+            <p class="price">50 DT</p>
+            <button class="gold-button" type="button"
+              onclick="openOrder('Kit de bandes de résistance', 50)">
+              Acheter maintenant
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="order-section" id="order">
+      <div class="order-box">
+        <h2>Votre commande</h2>
+        <p class="selected-product" id="selectedProduct">Produit sélectionné</p>
+        <form id="orderForm" onsubmit="sendWhatsAppOrder(event)">
+          <input id="customerName" type="text" placeholder="Votre nom complet" required>
+          <input id="customerPhone" type="tel" placeholder="Votre numéro de téléphone" required>
+          <input id="customerCity" type="text" placeholder="Votre ville" required>
+          <textarea id="customerAddress" rows="3" placeholder="Votre adresse complète" required></textarea>
+          <input id="quantity" type="number" min="1" step="1" value="1" aria-label="Quantité" required>
+          <button class="gold-button" type="submit">Envoyer la commande sur WhatsApp</button>
+        </form>
+        <p class="small-note">Paiement à la livraison. WhatsApp s'ouvrira avec votre commande prête à envoyer. Vous devez appuyer sur « Envoyer » dans WhatsApp.</p>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <h2 class="section-title">À propos de QULVO</h2>
+      <p class="about">QULVO — Tout ce que vous aimez. Commandez facilement et confirmez votre demande directement sur WhatsApp.</p>
+    </section>
+  </main>
+
+  <footer><strong>QULVO</strong> — Tout ce que vous aimez. | Paiement à la livraison</footer>
+
+  <script>
+    let currentProduct = "";
+    let currentPrice = 0;
+
+    function openOrder(productName, price) {
+      currentProduct = productName;
+      currentPrice = price;
+      document.getElementById("selectedProduct").textContent =
+        productName + " — " + price + " DT";
+      document.getElementById("order").style.display = "block";
+      document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function sendWhatsAppOrder(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const city = document.getElementById("customerCity").value.trim();
+      const address = document.getElementById("customerAddress").value.trim();
+      const quantity = Number(document.getElementById("quantity").value);
+
+      if (!Number.isInteger(quantity) || quantity < 1) {
+        alert("Veuillez saisir une quantité valide.");
+        return;
+      }
+
+      const total = currentPrice * quantity;
+      const message =
+`🛍️ NOUVELLE COMMANDE - QULVO
+
+👤 Nom: ${name}
+📞 Téléphone: ${phone}
+🏙️ Ville: ${city}
+📍 Adresse: ${address}
+
+📦 Produit: ${currentProduct}
+💰 Prix unitaire: ${currentPrice} DT
+🔢 Quantité: ${quantity}
+💵 Total: ${total} DT
+
+Paiement à la livraison.`;
+
+      const whatsappUrl =
+        "https://wa.me/21628195888?text=" + encodeURIComponent(message);
+
+      window.open(whatsappUrl, "_blank", "noopener");
+    }
+  </script>
+</body>
+</html>
